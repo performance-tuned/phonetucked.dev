@@ -12,10 +12,6 @@
   font-size: 12px;
 }
 
-.name {
-  color: var(--ac);
-}
-
 .footer {
   display: flex;
   flex-direction: column;
