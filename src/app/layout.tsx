@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Performance - Tuned",
+  title: "1 - PT",
   description: "an index of builds and galleries by phonetucked.",
 };
 
