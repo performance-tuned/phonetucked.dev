@@ -11,6 +11,7 @@ export type Build = {
   links: { label: string; url: string }[];
   shots: Shot[];
   wide?: boolean;
+  accent?: string;
   embed?: string;
 };
 
@@ -79,7 +80,7 @@ client: @aleqth/ankle.website`,
   "sd-net-2-0": {
     readme: `# sd - net 2.0
 
-full-size USB SD card reader > USB-A plug for end user connect > 13 placements across 7 line items in between.
+full-size USB SD card reader > triangular, four layers > a single Genesys Logic GL823K with a USB-A plug soldered straight to the board > no cable
 
 rev 2.0 is certified open source hardware by the Open Source Hardware Association > UID US002843 > certified 2026 - 08 - 07
 
@@ -93,11 +94,9 @@ software, the generators in \`tools/\` > GPL-3.0 > see \`tools/LICENSE\`
 | placements | 13, of which 12 SMT and 1 through-hole |
 | interface | USB 2.0 high speed, SD 4-bit mode |
 
-boards are exclusively given away > not sold
+boards are exclusively given away > not sold.
 
-**rev 2.0 is currently in production**
-
-**shoutout to PCBWay who is sponsoring the rev 2.0 run > five boards, fabricated and assembled**
+**shoutout to PCBWay who sponsored the rev 2.0 run > five boards, fabricated and assembled**
 
 ## specifications
 
@@ -106,10 +105,10 @@ boards are exclusively given away > not sold
 review [\`docs/POWER-DESIGN.md\`](docs/POWER-DESIGN.md)
 
 **land patterns**
-KiCad ships no footprint matching any of the three parts on this board > SD-006M (SD slot) > AM90 (USB) > Everlight 12-215SYGC/S530-E2/TR8 (LED). i opted out of pulling them from easyeda2kicad and generated them from the manufacturers' recommended land patterns instead > dimension by dimension > 3D models the same way. every value is recorded in [\`docs/LAND-PATTERNS.md\`](docs/LAND-PATTERNS.md) > the USB plug's shell tabs sit in correctly sized plated slots rather than oversized round holes > those tabs are the only thing anchoring a board that cantilevers roughly 75 mm out of a host port
+KiCad ships no footprint matching any of the three parts on this board > SD-006M (SD slot) > AM90 (USB) > Everlight 12-215SYGC/S530-E2/TR8 (LED). i opted out of pulling them from easyeda2kicad and generated them from the manufacturers' recommended land patterns instead > dimension by dimension > 3D models the same way. every value is recorded in [\`docs/LAND-PATTERNS.md\`](docs/LAND-PATTERNS.md) > the USB plug's shell tabs sit in correctly sized plated slots rather than oversized round holes > the tabs are anchoring the board that cantilevers 75 mm out of a host port
 
 **outline**
-isosceles triangle > symmetric about the axis the apex arc and all three connectors sit on > both sides 70.175 mm at 48.007 degrees, with the diagonals constructed as true tangents to the corner fillets
+isosceles > symmetric about the axis the apex arc and all three connectors sit on > both sides 70.175 mm at 48.007 degrees, with the diagonals constructed as true tangents to the corner fillets
 
 **no external clock**
 controller (GL823K-HCY04) has an on-chip clock source > 12 MHz crystal is not required.
@@ -123,7 +122,39 @@ design is DRC clean.
 0 violations and 0 unconnected
 netlist is checked against intent > supply topology is confirmed on hardware at 3.38 V
 
-created by (1)PhoneTucked`,
+**the first rev 2.0 run is untested**
+five boards were built from files missing the USB1 edge notch > the AM90 cannot seat > none have been powered
+the notch is restored in these files > this outline has not been fabricated yet
+[\`docs/STATUS.md\`](docs/STATUS.md) lists what is verified > what is not > and the checks to run on first articles.
+review before ordering
+
+## layout
+
+| Path | |
+| \`hardware/\` | KiCad 10 project: schematic, PCB, footprints, 3D models |
+| \`fab/v2.0-kicad/\` | Gerbers, drill, BOM, pick-and-place, assembly drawing |
+| \`fab/v2.0-pcbway/\` | same board, RS-274X Gerbers and the two USB1 slots in alternate drill formats, made for PCBWay's CAM > use \`fab/v2.0-kicad/\` anywhere else |
+| \`docs/\` | Power design, land patterns, status |
+| \`tools/\` | Generators and checks |
+| \`branding/\` | OSHW mark for the silkscreen |
+
+## building
+
+the package in \`fab/v2.0-kicad/\` uploads as-is. Its \`README.md\` states the stackup, the plated slots, the non-plated holes and the impedance target for the fab. To regenerate:
+
+\`\`\`sh
+./tools/gen_fab.py                    # fabrication package
+./tools/gen_footprints.py             # footprints
+./tools/gen_3dmodels.py               # 3D models
+./tools/verify_netlist.py             # netlist against intent, kept in tools/nets.py
+\`\`\`
+
+**do not run \`Tools → Update Footprints from Library\` in the PCB editor. KiCad stores pad angles absolutely & \`U1\` sits at 270 degrees > updating from the library strips those angles and shorts the part**
+*also explained in [\`docs/LAND-PATTERNS.md\`](docs/LAND-PATTERNS.md)*
+
+created by 1 - PT.`,
+    accent:
+      "**shoutout to PCBWay who sponsored the rev 2.0 run > five boards, fabricated and assembled**",
     links: [
       {
         label: "github.com/performance-tuned/sd-net-2.0",

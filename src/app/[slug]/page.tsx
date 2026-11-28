@@ -23,7 +23,7 @@ export default async function Page({ params }: PageProps<"/[slug]">) {
       </header>
       {build && (
         <>
-          {build.readme && <pre className={styles.readme}>{build.readme}</pre>}
+          {build.readme && <Readme text={build.readme} accent={build.accent} />}
           {build.links.length > 0 && (
             <ul className={styles.links}>
               {build.links.map((link) => (
@@ -75,5 +75,17 @@ export default async function Page({ params }: PageProps<"/[slug]">) {
       )}
       {photos && <Gallery slug={slug} photos={photos} />}
     </main>
+  );
+}
+
+function Readme({ text, accent }: { text: string; accent?: string }) {
+  const i = accent ? text.indexOf(accent) : -1;
+  if (!accent || i < 0) return <pre className={styles.readme}>{text}</pre>;
+  return (
+    <pre className={styles.readme}>
+      {text.slice(0, i)}
+      <span className={styles.accent}>{accent}</span>
+      {text.slice(i + accent.length)}
+    </pre>
   );
 }
