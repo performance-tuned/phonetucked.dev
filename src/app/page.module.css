@@ -22,6 +22,11 @@
   align-items: center;
   gap: 6px;
   font-size: 11px;
+  line-height: 1;
+}
+
+.logo {
+  margin-bottom: 2px;
 }
 
 .footer a {
