@@ -1,7 +1,7 @@
 :root {
-  --ac: #00aeef;
-  --canvas: #000000;
-  --ink: #ffffff;
+  --ac: #0090fc;
+  --canvas: #ffffff;
+  --ink: #000000;
   --grey-1: #999999;
   --grey-2: #b3b3b3;
   --grey-3: #cccccc;
@@ -25,10 +25,8 @@ body {
   margin: 0;
   background: var(--canvas);
   color: var(--ink);
-  font-family: var(--font-sans), Helvetica, Arial, sans-serif;
-  font-weight: 700;
+  font-family: Arial, sans-serif;
+  font-weight: 400;
   font-size: 12px;
   line-height: 1.45;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }

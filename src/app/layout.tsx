@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DM_Sans, IBM_Plex_Mono } from "next/font/google";
+import { IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 
 const plexMono = IBM_Plex_Mono({
@@ -9,11 +9,6 @@ const plexMono = IBM_Plex_Mono({
   preload: false,
 });
 
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  variable: "--font-sans",
-});
-
 export const metadata: Metadata = {
   title: "1 - PT",
   description: "an index of builds and galleries by phonetucked.",
@@ -21,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${plexMono.variable} ${dmSans.variable}`}>
+    <html lang="en" className={plexMono.variable}>
       <body>{children}</body>
     </html>
   );

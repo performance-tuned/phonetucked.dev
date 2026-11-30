@@ -12,7 +12,6 @@
 .header h1 {
   margin: 0;
   font-size: inherit;
-  color: var(--ac);
 }
 
 .header a {
@@ -22,7 +21,7 @@
 
 .readme {
   max-width: 64ch;
-  margin: 14vh auto 0;
+  margin: 32px auto 0;
   font: inherit;
   font-size: 14px;
   line-height: 1.6;
@@ -48,6 +47,10 @@
 
 .links li::before {
   content: "> ";
+}
+
+.heading {
+  font-size: 16px;
 }
 
 .accent {
@@ -114,6 +117,7 @@
 
 .head {
   color: var(--ac);
+  font-weight: 700;
 }
 
 .shade0 {
@@ -133,13 +137,12 @@
 }
 
 .code {
-  font-family: var(--font-mono), monospace;
-  font-size: 0.9em;
+  font: inherit;
 }
 
 .link {
   color: var(--ac);
-  text-decoration: none;
+  text-decoration: underline;
 }
 
 /* visible to screen readers only */
@@ -166,6 +169,10 @@
   .readme,
   .links {
     font-size: 12px;
+  }
+
+  .heading {
+    font-size: 14px;
   }
 
   .shots {
