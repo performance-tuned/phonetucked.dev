@@ -6,6 +6,7 @@ const plexMono = IBM_Plex_Mono({
   weight: ["400", "700"],
   subsets: ["latin"],
   variable: "--font-mono",
+  preload: false,
 });
 
 const dmSans = DM_Sans({

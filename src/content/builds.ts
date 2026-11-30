@@ -11,7 +11,7 @@ export type Build = {
   links: { label: string; url: string }[];
   shots: Shot[];
   wide?: boolean;
-  accent?: string;
+  repo?: string;
   embed?: string;
 };
 
@@ -25,24 +25,6 @@ role: founding developer (march 2026 - october 2026)
 client: @tigermaf1a`,
     links: [{ label: "tigernetwork.info", url: "https://tigernetwork.info" }],
     shots: [
-      {
-        file: "shot-2.jpeg",
-        width: 3024,
-        height: 3100,
-        alt: "moodboard: swatches and a mos 6502 chip",
-      },
-      {
-        file: "shot-3.jpeg",
-        width: 3295,
-        height: 2067,
-        alt: "tigernetwork canvas",
-      },
-      {
-        file: "shot-4.jpeg",
-        width: 2880,
-        height: 1540,
-        alt: "tigernetwork canvas with a jacket photo",
-      },
       {
         file: "shot-5.jpeg",
         width: 3292,
@@ -97,7 +79,7 @@ software, the generators in \`tools/\` > GPL-3.0 > see \`tools/LICENSE\`
 
 boards are exclusively given away > not sold.
 
-**shoutout to PCBWay who sponsored the rev 2.0 run > five boards, fabricated and assembled**
+!!shoutout to PCBWay who sponsored the rev 2.0 run > five boards, fabricated and assembled!!
 
 ## specifications
 
@@ -141,7 +123,7 @@ review before ordering
 
 ## building
 
-the package in \`fab/v2.0-kicad/\` uploads as-is. Its \`README.md\` states the stackup, the plated slots, the non-plated holes and the impedance target for the fab. To regenerate:
+the package in \`fab/v2.0-kicad/\` uploads as-is. its \`README.md\` states the stackup, the plated slots, the non-plated holes and the impedance target for the fab. to regenerate:
 
 \`\`\`sh
 ./tools/gen_fab.py                    # fabrication package
@@ -154,8 +136,7 @@ the package in \`fab/v2.0-kicad/\` uploads as-is. Its \`README.md\` states the s
 *also explained in [\`docs/LAND-PATTERNS.md\`](docs/LAND-PATTERNS.md)*
 
 created by 1 - PT.`,
-    accent:
-      "**shoutout to PCBWay who sponsored the rev 2.0 run > five boards, fabricated and assembled**",
+    repo: "https://github.com/performance-tuned/sd-net-2.0/blob/HEAD/",
     links: [
       {
         label: "github.com/performance-tuned/sd-net-2.0",
