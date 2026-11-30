@@ -46,18 +46,19 @@
   text-decoration: none;
 }
 
-.accent {
-  color: var(--ac);
-}
-
 .links li::before {
   content: "> ";
+}
+
+.accent {
+  color: var(--ac);
 }
 
 .shots {
   display: flex;
   gap: 16px;
-  margin: 8vh -16px 0;
+  max-width: 960px;
+  margin: 8vh auto 0;
 }
 
 .page:has(.wide) {
@@ -66,6 +67,7 @@
 }
 
 .wide {
+  max-width: none;
   margin: auto -16px 0;
   padding-block: 24px;
 }
@@ -89,6 +91,67 @@
   height: auto;
 }
 
+.table,
+.block {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 1.6em auto;
+  overflow-x: auto;
+  white-space: pre;
+  text-align: left;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.85em;
+}
+
+.table {
+  line-height: 1.35;
+}
+
+.rule {
+  color: var(--ink);
+}
+
+.head {
+  color: var(--ac);
+}
+
+.shade0 {
+  color: var(--grey-1);
+}
+
+.shade1 {
+  color: var(--grey-2);
+}
+
+.shade2 {
+  color: var(--grey-3);
+}
+
+.shade3 {
+  color: var(--ink);
+}
+
+.code {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.9em;
+}
+
+.link {
+  color: var(--ac);
+  text-decoration: none;
+}
+
+/* visible to screen readers only */
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 @media (hover: hover) {
   .header a:hover {
     color: var(--ac);
@@ -107,26 +170,10 @@
 
   .shots {
     flex-direction: column;
+    margin: 8vh -16px 0;
   }
 
   .shots a {
     flex: none;
   }
-}
-
-.table {
-  display: block;
-  width: fit-content;
-  max-width: 100%;
-  margin: 1.6em auto;
-  overflow-x: auto;
-  white-space: pre;
-  text-align: left;
-  font-family: var(--font-mono), monospace;
-  font-size: 0.85em;
-  line-height: 1.35;
-}
-
-.rule {
-  color: var(--ink);
 }

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { type CSSProperties, Fragment } from "react";
+import { type CSSProperties, Fragment, type ReactNode } from "react";
 import { builds } from "@/content/builds";
 import { galleries } from "@/content/galleries";
 import { projects } from "@/content/projects";
@@ -23,7 +23,7 @@ export default async function Page({ params }: PageProps<"/[slug]">) {
       </header>
       {build && (
         <>
-          {build.readme && <Readme text={build.readme} accent={build.accent} />}
+          {build.readme && <Readme text={build.readme} repo={build.repo} />}
           {build.links.length > 0 && (
             <ul className={styles.links}>
               {build.links.map((link) => (
@@ -78,35 +78,98 @@ export default async function Page({ params }: PageProps<"/[slug]">) {
   );
 }
 
-function Readme({ text, accent }: { text: string; accent?: string }) {
+function Readme({ text, repo }: { text: string; repo?: string }) {
   return (
     <pre className={styles.readme}>
       {text
         .replace(/^# /gm, "")
-        .split(/\n*((?:^\|.*\|$\n?)+)\n*/m)
-        .map((block, i) =>
-          i % 2 ? (
-            <Grid
-              key={i}
-              rows={block
-                .trim()
-                .split("\n")
-                .map((row) =>
-                  row
-                    .slice(1, -1)
-                    .split("|")
-                    .map((cell) => cell.trim()),
-                )}
-            />
+        .split(/\n*```\w*\n([\s\S]*?)\n```\n*/)
+        .map((chunk, f) =>
+          f % 2 ? (
+            <span key={f} className={styles.block}>
+              {chunk}
+            </span>
           ) : (
-            inline(block, accent)
+            <Fragment key={f}>
+              {chunk.split(/\n*((?:^\|.*\|$\n?)+)\n*/m).map((block, i) =>
+                i % 2 ? (
+                  <Grid
+                    key={i}
+                    rows={block
+                      .trim()
+                      .split("\n")
+                      .map((row) =>
+                        row
+                          .slice(1, -1)
+                          .split("|")
+                          .map((cell) => cell.trim().replaceAll("`", "")),
+                      )}
+                  />
+                ) : (
+                  inline(block, repo)
+                ),
+              )}
+            </Fragment>
           ),
         )}
     </pre>
   );
 }
 
-const RAMP = ["#999999", "#b3b3b3", "#cccccc", "#ffffff"];
+function Grid({ rows }: { rows: string[][] }) {
+  const cells = rows.map((row) => row.map((cell) => wrap(cell)));
+  const widths = (rows[0] ?? []).map((_, c) =>
+    Math.max(...cells.flatMap((row) => (row[c] ?? []).map((l) => l.length))),
+  );
+  const rule = `+${widths.map((w) => "-".repeat(w + 2)).join("+")}+\n`;
+  const lines = cells.flatMap((row, r) => {
+    const height = Math.max(...row.map((cell) => cell.length));
+    const text = Array.from({ length: height }, (_, k) => ({
+      r,
+      parts: row.map((cell, c) => (cell[k] ?? "").padEnd(widths[c] ?? 0)),
+    }));
+    return r === 0 ? [...text, null] : text; // null = rule under the header
+  });
+  const shade = (r: number, c: number) =>
+    r === 0 ? styles.head : c === 0 ? styles[`shade${(r - 1) % 4}`] : undefined;
+
+  return (
+    <span className={styles.table}>
+      <span aria-hidden>
+        <span className={styles.rule}>{rule}</span>
+        {lines.map((line, n) =>
+          line ? (
+            <Fragment key={n}>
+              {line.parts.map((part, c) => (
+                <Fragment key={c}>
+                  <span className={styles.rule}>{c ? " | " : "| "}</span>
+                  <span className={shade(line.r, c)}>{part}</span>
+                </Fragment>
+              ))}
+              <span className={styles.rule}>{" |\n"}</span>
+            </Fragment>
+          ) : (
+            <span key={n} className={styles.rule}>
+              {rule}
+            </span>
+          ),
+        )}
+        <span className={styles.rule}>{rule}</span>
+      </span>
+      <span className={styles.sr} role="table">
+        {rows.map((row, r) => (
+          <span key={r} role="row">
+            {row.map((cell, c) => (
+              <span key={c} role={r === 0 ? "columnheader" : "cell"}>
+                {cell}
+              </span>
+            ))}
+          </span>
+        ))}
+      </span>
+    </span>
+  );
+}
 
 function wrap(text: string, max = 32) {
   const lines = [""];
@@ -118,63 +181,41 @@ function wrap(text: string, max = 32) {
   return lines;
 }
 
-function Grid({ rows }: { rows: string[][] }) {
-  const cells = rows.map((row) => row.map((cell) => wrap(cell)));
-  const widths = (rows[0] ?? []).map((_, c) =>
-    Math.max(...cells.flatMap((row) => (row[c] ?? []).map((l) => l.length))),
-  );
-  const rule = (l: string, m: string, r: string) => (
-    <span className={styles.rule}>
-      {l + widths.map((w) => "-".repeat(w + 2)).join(m) + r}
-      {"\n"}
-    </span>
-  );
-  return (
-    <span className={styles.table}>
-      {rule("+", "+", "+")}
-      {cells.map((row, r) => (
-        <Fragment key={r}>
-          {Array.from(
-            { length: Math.max(...row.map((cell) => cell.length)) },
-            (_, k) => (
-              <Fragment key={k}>
-                {row.map((cell, c) => (
-                  <Fragment key={c}>
-                    <span className={styles.rule}>{c ? " | " : "| "}</span>
-                    <span
-                      style={{
-                        color:
-                          r === 0
-                            ? "var(--ac)"
-                            : c === 0
-                              ? RAMP[(r - 1) % RAMP.length]
-                              : undefined,
-                      }}
-                    >
-                      {(cell[k] ?? "").padEnd(widths[c] ?? 0)}
-                    </span>
-                  </Fragment>
-                ))}
-                <span className={styles.rule}>{" |\n"}</span>
-              </Fragment>
-            ),
-          )}
-          {r === 0 && rule("+", "+", "+")}
-        </Fragment>
-      ))}
-      {rule("+", "+", "+")}
-    </span>
-  );
-}
+const INLINE =
+  /(!!.+?!!|\*\*.+?\*\*|^## .*$|`[^`]+`|\[[^\]]+\]\([^)]+\)|\*[^*\n]+\*)/m;
 
-function inline(text: string, accent?: string) {
-  return text.split(/(\*\*.+?\*\*|^## .*$)/m).map((part, i) =>
-    i % 2 ? (
-      <b key={i} className={part === accent ? styles.accent : undefined}>
-        {part.startsWith("## ") ? part.slice(3) : part.slice(2, -2)}
-      </b>
-    ) : (
-      part
-    ),
-  );
+function inline(text: string, repo?: string): ReactNode[] {
+  return text.split(INLINE).map((part, i) => {
+    if (i % 2 === 0) return part;
+    if (part.startsWith("## ")) return <b key={i}>{part.slice(3)}</b>;
+    if (part.startsWith("!!"))
+      return (
+        <b key={i} className={styles.accent}>
+          {inline(part.slice(2, -2), repo)}
+        </b>
+      );
+    if (part.startsWith("**"))
+      return <b key={i}>{inline(part.slice(2, -2), repo)}</b>;
+    if (part.startsWith("`"))
+      return (
+        <code key={i} className={styles.code}>
+          {part.slice(1, -1)}
+        </code>
+      );
+    if (part.startsWith("[")) {
+      const [, label = "", href = ""] = /^\[(.+)\]\((.+)\)$/.exec(part) ?? [];
+      return (
+        <a
+          key={i}
+          href={/^https?:/.test(href) ? href : `${repo ?? ""}${href}`}
+          target="_blank"
+          rel="noreferrer"
+          className={styles.link}
+        >
+          {inline(label, repo)}
+        </a>
+      );
+    }
+    return <i key={i}>{inline(part.slice(1, -1), repo)}</i>;
+  });
 }
