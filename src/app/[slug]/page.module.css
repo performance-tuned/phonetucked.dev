@@ -27,6 +27,8 @@
   font-size: 14px;
   line-height: 1.6;
   white-space: pre-wrap;
+  font-weight: 400;
+  text-align: center;
 }
 
 .links {
@@ -34,6 +36,7 @@
   margin: 24px auto 0;
   padding: 0;
   list-style: none;
+  text-align: center;
   font-size: 14px;
   color: var(--ac);
 }
@@ -54,7 +57,7 @@
 .shots {
   display: flex;
   gap: 16px;
-  margin-top: 8vh;
+  margin: 8vh -16px 0;
 }
 
 .page:has(.wide) {
@@ -109,4 +112,21 @@
   .shots a {
     flex: none;
   }
+}
+
+.table {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 1.6em auto;
+  overflow-x: auto;
+  white-space: pre;
+  text-align: left;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.85em;
+  line-height: 1.35;
+}
+
+.rule {
+  color: var(--ink);
 }
