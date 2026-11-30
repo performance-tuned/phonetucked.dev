@@ -187,7 +187,12 @@ const INLINE =
 function inline(text: string, repo?: string): ReactNode[] {
   return text.split(INLINE).map((part, i) => {
     if (i % 2 === 0) return part;
-    if (part.startsWith("## ")) return <b key={i}>{part.slice(3)}</b>;
+    if (part.startsWith("## "))
+      return (
+        <b key={i} className={styles.heading}>
+          {part.slice(3)}
+        </b>
+      );
     if (part.startsWith("!!"))
       return (
         <b key={i} className={styles.accent}>

@@ -113,7 +113,7 @@ review before ordering
 
 ## layout
 
-| Path | |
+| path | |
 | \`hardware/\` | KiCad 10 project: schematic, PCB, footprints, 3D models |
 | \`fab/v2.0-kicad/\` | Gerbers, drill, BOM, pick-and-place, assembly drawing |
 | \`fab/v2.0-pcbway/\` | same board, RS-274X Gerbers and the two USB1 slots in alternate drill formats, made for PCBWay's CAM > use \`fab/v2.0-kicad/\` anywhere else |
