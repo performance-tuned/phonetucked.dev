@@ -88,6 +88,7 @@ hardware, everything in \`hardware/\` and \`fab/\` > CERN-OHL-S-2.0 > distribute
 documentation, everything in \`docs/\` > CC-BY-SA-4.0 > credit the source, share adaptations alike
 software, the generators in \`tools/\` > GPL-3.0 > see \`tools/LICENSE\`
 
+| spec | rev 2.0 |
 | controller | Genesys Logic GL823K, SSOP-16, LCSC C284879 |
 | board | 116.12 × 64.98 mm, 4 layers, 1.6 mm, ENIG |
 | finish | black soldermask, white legend |
