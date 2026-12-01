@@ -18,8 +18,9 @@ export default async function Page({ params }: PageProps<"/[slug]">) {
   return (
     <main className={styles.page}>
       <header className={styles.header}>
-        <Link href="/">{"< back"}</Link>
-        <h1>{project.name}</h1>
+        <Link href="/" aria-label="back">
+          {"<"}
+        </Link>
       </header>
       {build && (
         <>
