@@ -4,10 +4,9 @@ builds by phonetucked, engineer. live at https://phonetucked.dev
 
 ### about
 
-engineer of open-source hardware, certified by the Open Source Hardware Association, and real-time software. combining technical depth with enterprise commercial strategy, bringing a builder's perspective to how technology is sold and supported.
+1 - PT is an engineer of open-source hardware and real-time software. the work ranges from circuit boards to web apps built for clients, and favors making each part from the ground up over taking it off the shelf. a parallel practice in business development keeps the other side in view: how technology reaches, and stays with, the people who use it.
 
 presently:
-
 - head of infrastructure & systems integrity, ANKLE
 - business development manager, Autodesk portfolio
 
