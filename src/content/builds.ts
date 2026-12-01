@@ -57,7 +57,14 @@ an intranet browser where every word is a World, with built-in creative and deve
 role: head of infrastructure & system integrity (november 2026 - present)
 client: @aleqth/ankle.website`,
     links: [{ label: "ankle.website", url: "https://ankle.website" }],
-    shots: [],
+    shots: [
+      {
+        file: "profile.png",
+        width: 3419,
+        height: 2052,
+        alt: "1 - PT profile on ankle.website",
+      },
+    ],
   },
   "sd-net-2-0": {
     readme: `# sd - net 2.0
