@@ -13,17 +13,19 @@ export default function Home() {
   return (
     <main className={styles.page}>
       <h1 className={styles.title}>index of builds by 1 - PT, engineer</h1>
-      <p className={styles.about}>{about}</p>
+      <div className={styles.about}>
+        <p>{about}</p>
+        <a href="mailto:one@phonetucked.dev">one@phonetucked.dev</a>
+      </div>
       <Kinds pages={[...Object.keys(builds), ...Object.keys(galleries)]} />
       <footer className={styles.footer}>
-        <a href="mailto:one@phonetucked.dev">one@phonetucked.dev</a>
-        <span className={styles.dates}>
-          <span>upd 2026 - 12 - 02</span>
-        </span>
         <label className={styles.info}>
           <input type="checkbox" className={styles.toggle} />
           info
         </label>
+        <span className={styles.dates}>
+          <span>last updated 2026 - 12 - 02</span>
+        </span>
       </footer>
     </main>
   );
