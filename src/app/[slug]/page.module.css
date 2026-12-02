@@ -10,14 +10,14 @@
 }
 
 .header a {
-  font-size: 20px;
+  font-size: 24px;
   line-height: 1;
   color: inherit;
   text-decoration: none;
 }
 
 .readme {
-  max-width: 64ch;
+  max-width: 80ch;
   margin: 32px auto 0;
   font: inherit;
   font-size: 14px;
@@ -28,13 +28,14 @@
 }
 
 .links {
-  max-width: 64ch;
+  max-width: 80ch;
   margin: 24px auto 0;
   padding: 0;
   list-style: none;
   text-align: center;
   font-size: 14px;
   color: var(--ac);
+  font-weight: 700;
 }
 
 .links a {
@@ -91,46 +92,28 @@
   height: auto;
 }
 
-.table,
-.block {
-  display: block;
-  width: fit-content;
-  max-width: 100%;
-  margin: 1.6em auto;
-  overflow-x: auto;
-  white-space: pre;
-  text-align: left;
-  font-family: var(--font-mono), monospace;
-  font-size: 0.85em;
-}
-
 .table {
+  display: table;
+  margin: 1.6em auto;
+  text-align: left;
+  font-size: 0.75em;
+  font-style: italic;
   line-height: 1.35;
 }
 
-.rule {
-  color: var(--ink);
+.row {
+  display: table-row;
 }
 
-.head {
-  color: var(--ac);
-  font-weight: 700;
+.cell {
+  display: table-cell;
+  max-width: 32ch;
+  padding: 0 24px 2px 0;
+  white-space: normal;
 }
 
-.shade0 {
-  color: var(--grey-1);
-}
-
-.shade1 {
-  color: var(--grey-2);
-}
-
-.shade2 {
-  color: var(--grey-3);
-}
-
-.shade3 {
-  color: var(--ink);
+.cell:last-child {
+  padding-right: 0;
 }
 
 .code {
@@ -140,16 +123,6 @@
 .link {
   color: var(--ac);
   text-decoration: underline;
-}
-
-/* visible to screen readers only */
-.sr {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
 }
 
 @media (hover: hover) {

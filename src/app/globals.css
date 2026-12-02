@@ -1,13 +1,7 @@
 :root {
   --ac: #0090fc;
-  --canvas: #ffffff;
-  --ink: #000000;
-  --grey-1: #999999;
-  --grey-2: #b3b3b3;
-  --grey-3: #cccccc;
-  --soft: #9c9c9c;
-  --dim: #6a6a6a;
-  --flag: #c4006b;
+  --canvas: #000000;
+  --ink: #ffffff;
 }
 
 *,
