@@ -12,13 +12,7 @@ presently:
 export default function Home() {
   return (
     <main className={styles.page}>
-      <h1 className={styles.title}>
-        index of builds by{" "}
-        <label className={styles.name}>
-          <input type="checkbox" className={styles.toggle} />1 - PT
-        </label>
-        , engineer
-      </h1>
+      <h1 className={styles.title}>index of builds by 1 - PT, engineer</h1>
       <p className={styles.about}>{about}</p>
       <Kinds pages={[...Object.keys(builds), ...Object.keys(galleries)]} />
       <footer className={styles.footer}>
@@ -26,6 +20,10 @@ export default function Home() {
         <span className={styles.dates}>
           <span>upd 2026 - 12 - 02</span>
         </span>
+        <label className={styles.info}>
+          <input type="checkbox" className={styles.toggle} />
+          info
+        </label>
       </footer>
     </main>
   );

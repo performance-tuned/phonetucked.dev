@@ -13,13 +13,13 @@
   font-weight: 400;
 }
 
-.name {
+.info {
   color: var(--ac);
   text-decoration: underline;
   cursor: default;
 }
 
-.name:has(.toggle:checked) {
+.info:has(.toggle:checked) {
   color: var(--ink);
 }
 
@@ -49,15 +49,15 @@
 }
 
 @media (hover: hover) {
-  .name:hover {
+  .info:hover {
     color: var(--ink);
   }
 
-  .page:has(.name:hover) .about {
+  .page:has(.info:hover) .about {
     display: flex;
   }
 
-  .page:has(.name:hover) > ul {
+  .page:has(.info:hover) > ul {
     display: none;
   }
 }
