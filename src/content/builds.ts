@@ -120,7 +120,7 @@ review before ordering
 
 ## layout
 
-| path | |
+| path | contents |
 | \`hardware/\` | KiCad 10 project: schematic, PCB, footprints, 3D models |
 | \`fab/v2.0-kicad/\` | Gerbers, drill, BOM, pick-and-place, assembly drawing |
 | \`fab/v2.0-pcbway/\` | same board, RS-274X Gerbers and the two USB1 slots in alternate drill formats, made for PCBWay's CAM > use \`fab/v2.0-kicad/\` anywhere else |
@@ -132,14 +132,12 @@ review before ordering
 
 the package in \`fab/v2.0-kicad/\` uploads as-is. its \`README.md\` states the stackup, the plated slots, the non-plated holes and the impedance target for the fab. to regenerate:
 
-\`\`\`sh
-./tools/gen_fab.py                    # fabrication package
-./tools/gen_footprints.py             # footprints
-./tools/gen_3dmodels.py               # 3D models
-./tools/verify_netlist.py             # netlist against intent, kept in tools/nets.py
-\`\`\`
+| \`./tools/gen_fab.py\` | fabrication package |
+| \`./tools/gen_footprints.py\` | footprints |
+| \`./tools/gen_3dmodels.py\` | 3D models |
+| \`./tools/verify_netlist.py\` | netlist against intent, kept in tools/nets.py |
 
-**do not run \`Tools → Update Footprints from Library\` in the PCB editor. KiCad stores pad angles absolutely & \`U1\` sits at 270 degrees > updating from the library strips those angles and shorts the part**
+**do not run \`Tools > Update Footprints from Library\` in the PCB editor. KiCad stores pad angles absolutely & \`U1\` sits at 270 degrees > updating from the library strips those angles and shorts the part**
 *also explained in [\`docs/LAND-PATTERNS.md\`](docs/LAND-PATTERNS.md)*
 
 created by 1 - PT.`,

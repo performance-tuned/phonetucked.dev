@@ -24,7 +24,7 @@ export default function Home() {
       <footer className={styles.footer}>
         <a href="mailto:one@phonetucked.dev">one@phonetucked.dev</a>
         <span className={styles.dates}>
-          <span>upd 2026 - 12 - 01</span>
+          <span>upd 2026 - 12 - 02</span>
         </span>
       </footer>
     </main>
