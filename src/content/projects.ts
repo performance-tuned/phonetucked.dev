@@ -26,11 +26,11 @@ export const projects: Project[] = [
     date: "2026-11-23",
   },
   {
-    slug: "directed-networks-unit",
-    name: "DIRECTED NETWORKS UNIT",
+    slug: "du-1",
+    name: "DU-1",
     date: "2026-12-02",
     external: {
-      url: "https://www.instagram.com/directednetworksunit/",
+      url: "https://www.instagram.com/directedunit/",
       via: "instagram",
     },
   },
