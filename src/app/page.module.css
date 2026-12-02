@@ -40,6 +40,16 @@
   white-space: pre-line;
 }
 
+.about p {
+  margin: 0;
+}
+
+.about a {
+  align-self: center;
+  margin-top: 1lh;
+  color: var(--ac);
+}
+
 .page:has(.toggle:checked) .about {
   display: flex;
 }
@@ -69,10 +79,6 @@
   gap: 6px;
   font-size: 14px;
   line-height: 1;
-}
-
-.footer a {
-  color: var(--ac);
 }
 
 .dates {
