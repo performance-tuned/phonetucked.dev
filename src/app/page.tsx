@@ -24,7 +24,7 @@ export default function Home() {
           info
         </label>
         <span className={styles.dates}>
-          <span>last updated 2026 - 12 - 02</span>
+          <span>last updated 2026 - 12 - 03</span>
         </span>
       </footer>
     </main>
