@@ -67,49 +67,21 @@ client: @aleqth/ankle.website`,
     ],
   },
   "sd-net-2-0": {
-    readme: `# sd - net 2.0
+    readme: `# sd - net 2.5
+
+![sd - net 2.0 in helping hands](/sd-net-2-0/helping-hands.png)
+
+presently: rev 2.5
 
 full-size USB SD card reader > triangular, four layers > a single Genesys Logic GL823K with a USB-A plug soldered straight to the board > no cable
 
-rev 2.0 is certified open source hardware by the Open Source Hardware Association > UID US002843 > certified 2026 - 08 - 07
+rev 2.0 is certified open source hardware by the Open Source Hardware Association > UID [US002843](https://certification.oshwa.org/us002843.html) > certified 2026 - 08 - 07. rev 2.5 to be certified upon fabrication
 
-CERN-OHL-S-2.0 / CC-BY-SA-4.0 / GPL-3.0
+## interactive BOM
 
-| spec | rev 2.0 |
-| controller | Genesys Logic GL823K, SSOP-16, LCSC C284879 |
-| board | 116.12 × 64.98 mm, 4 layers, 1.6 mm, ENIG |
-| finish | black soldermask, white legend |
-| placements | 13, of which 12 SMT and 1 through-hole |
-| interface | USB 2.0 high speed, SD 4-bit mode |
+[\`fab/v2.5-kicad/ibom.html\`](https://htmlpreview.github.io/?https://github.com/performance-tuned/sd-net-2.0/blob/main/fab/v2.5-kicad/ibom.html)
 
-boards are exclusively given away > not sold.
-
-!!shoutout to PCBWay who sponsored the rev 2.0 run > five boards, fabricated and assembled!!
-
-## specifications
-
-**supply**
-5 V from VBUS, that's it. VDD and VDDA come off the chip's own regulator. card power is switched separately so inrush stays off the USB rail.
-
-**land patterns**
-KiCad has no footprint for any of the three parts > SD-006M (SD slot) > AM90 (USB) > Everlight 12-215SYGC/S530-E2/TR8 (LED). i drew all three from the datasheets, 3D models too. every value is in [\`docs/LAND-PATTERNS.md\`](docs/LAND-PATTERNS.md). the board hangs 75 mm off a USB port, so the plug's shell tabs sit in plated slots
-
-**outline**
-isosceles > symmetric about the axis the apex arc and all three connectors sit on > both sides 70.175 mm at 48.007 degrees
-
-## currently
-
-design is DRC clean.
-0 violations and 0 unconnected
-measured 3.38 V on the supply
-
-**first run never powered**
-the files were missing the USB notch, the plug can't seat. fixed in the repo, not fabbed yet.
-status in [\`docs/STATUS.md\`](docs/STATUS.md)
-
-**do not run \`Tools > Update Footprints from Library\` in the PCB editor. KiCad stores pad angles absolutely & \`U1\` sits at 270 degrees > updating from the library strips those angles and shorts the part**
-
-created by 1 - PT.`,
+![sd - net 2.5 interactive BOM](/sd-net-2-0/ibom.jpg)`,
     repo: "https://github.com/performance-tuned/sd-net-2.0/blob/HEAD/",
     links: [
       {
@@ -124,10 +96,10 @@ created by 1 - PT.`,
     ],
     shots: [
       {
-        file: "schematic.png",
-        width: 3766,
-        height: 2512,
-        alt: "sd - net 2.0 schematic",
+        file: "sd-net-2.5-schematic.png",
+        width: 5615,
+        height: 3970,
+        alt: "sd - net 2.5 schematic",
       },
     ],
   },

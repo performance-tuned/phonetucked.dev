@@ -128,7 +128,7 @@ function Grid({ rows }: { rows: string[][] }) {
 }
 
 const INLINE =
-  /(!!.+?!!|\*\*.+?\*\*|^## .*$|`[^`]+`|\[[^\]]+\]\([^)]+\)|\*[^*\n]+\*)/m;
+  /(!!.+?!!|!\[[^\]]*\]\([^)]+\)|\*\*.+?\*\*|^## .*$|`[^`]+`|\[[^\]]+\]\([^)]+\)|\*[^*\n]+\*)/m;
 
 function inline(text: string, repo?: string): ReactNode[] {
   return text.split(INLINE).map((part, i) => {
@@ -139,6 +139,20 @@ function inline(text: string, repo?: string): ReactNode[] {
           {part.slice(3)}
         </b>
       );
+    if (part.startsWith("![")) {
+      const [, alt = "", src = ""] = /^!\[(.*)\]\((.+)\)$/.exec(part) ?? [];
+      return (
+        <Image
+          key={i}
+          src={src}
+          alt={alt}
+          width={0}
+          height={0}
+          sizes="(max-width: 640px) 100vw, 80ch"
+          className={styles.image}
+        />
+      );
+    }
     if (part.startsWith("!!"))
       return (
         <b key={i} className={styles.accent}>
