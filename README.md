@@ -16,7 +16,7 @@ presently:
 - **tigernetwork**: real-time collaborative web app; sole developer, freelance client project (node.js, redis, vercel)
 - **sd - net 2.0**: open-source usb sd card reader, oshwa certified (UID US002843). four-layer pcb around the genesys logic gl823k
 - **usb - hub**: two-port usb 2.0 hub pcb around the sl2.1a controller
-- **galleries**: protocol accessories, standards, phonetucked benchmark
+- **galleries**: protocol accessories, phonetucked benchmark
 
 ### contact
 

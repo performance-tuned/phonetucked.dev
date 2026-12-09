@@ -41,11 +41,6 @@ export const projects: Project[] = [
     external: { url: "https://plentymissedcalls.vercel.app", via: "vercel" },
   },
   {
-    slug: "standards",
-    name: "standards",
-    date: "2026-08-12",
-  },
-  {
     slug: "sd-net-2-0",
     name: "sd - net 2.0",
     date: "2026-08-02",
