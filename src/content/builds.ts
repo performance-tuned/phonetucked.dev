@@ -69,7 +69,7 @@ client: @aleqth/ankle.website`,
   "sd-net-2-0": {
     readme: `# sd - net 2.5
 
-![sd - net 2.0 in helping hands](/sd-net-2-0/helping-hands.png)
+![sd - net 2.5 board](/sd-net-2-0/sd-net-2.5-board.png)
 
 presently: rev 2.5
 
