@@ -10,7 +10,7 @@
 .title {
   margin: 0;
   font-size: 14px;
-  font-weight: 400;
+  font-weight: 700;
 }
 
 .info {
@@ -48,6 +48,7 @@
   align-self: center;
   margin-top: 1lh;
   color: var(--ac);
+  font-weight: 700;
 }
 
 .page:has(.toggle:checked) .about {
@@ -78,6 +79,7 @@
   align-items: center;
   gap: 6px;
   font-size: 14px;
+  font-weight: 700;
   line-height: 1;
 }
 
