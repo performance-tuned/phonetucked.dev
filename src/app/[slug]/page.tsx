@@ -83,7 +83,7 @@ function Readme({ text, repo }: { text: string; repo?: string }) {
   return (
     <pre className={styles.readme}>
       {text
-        .replace(/^# /gm, "")
+        .replace(/^# (.*)$/gm, "**$1**")
         .split(/\n*((?:^\|.*\|$\n?)+)\n*/m)
         .map((block, i) =>
           i % 2 ? (
