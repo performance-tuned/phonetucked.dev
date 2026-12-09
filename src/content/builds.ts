@@ -75,13 +75,7 @@ presently: rev 2.5
 
 full-size USB SD card reader > triangular, four layers > a single Genesys Logic GL823K with a USB-A plug soldered straight to the board > no cable
 
-rev 2.0 is certified open source hardware by the Open Source Hardware Association > UID [US002843](https://certification.oshwa.org/us002843.html) > certified 2026 - 08 - 07. rev 2.5 to be certified upon fabrication
-
-## interactive BOM
-
-[\`fab/v2.5-kicad/ibom.html\`](https://htmlpreview.github.io/?https://github.com/performance-tuned/sd-net-2.0/blob/main/fab/v2.5-kicad/ibom.html)
-
-![sd - net 2.5 interactive BOM](/sd-net-2-0/ibom.jpg)`,
+rev 2.0 is certified open source hardware by the Open Source Hardware Association > UID [US002843](https://certification.oshwa.org/us002843.html) > certified 2026 - 08 - 07. rev 2.5 to be certified upon fabrication`,
     repo: "https://github.com/performance-tuned/sd-net-2.0/blob/HEAD/",
     links: [
       {
@@ -92,11 +86,15 @@ rev 2.0 is certified open source hardware by the Open Source Hardware Associatio
         label: "OSHWA US002843",
         url: "https://certification.oshwa.org/us002843.html",
       },
+      {
+        label: "interactive BOM",
+        url: "https://htmlpreview.github.io/?https://github.com/performance-tuned/sd-net-2.0/blob/main/fab/v2.5-kicad/ibom.html",
+      },
       { label: "PCBWay", url: "https://www.pcbway.com/" },
     ],
     shots: [
       {
-        file: "sd-net-2.5-schematic.png",
+        file: "sd-net-2.5-schematic-white.png",
         width: 5615,
         height: 3970,
         alt: "sd - net 2.5 schematic",
