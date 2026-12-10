@@ -1,8 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { type CSSProperties, type ReactNode } from "react";
-import { builds } from "@/content/builds";
+import { builds, type Slide } from "@/content/builds";
 import { galleries } from "@/content/galleries";
 import { projects } from "@/content/projects";
 import Gallery from "./gallery";
@@ -11,176 +10,64 @@ import styles from "./page.module.css";
 export default async function Page({ params }: PageProps<"/[slug]">) {
   const { slug } = await params;
   const project = projects.find((p) => p.slug === slug);
-  const build = builds[slug];
+  const slides = builds[slug];
   const photos = galleries[slug];
-  if (!project || (!build && !photos)) notFound();
+  if (!project || (!slides && !photos)) notFound();
 
   return (
     <main className={styles.page}>
-      <header className={styles.header}>
-        <Link href="/" aria-label="back">
-          {"<"}
-        </Link>
-      </header>
-      {build && (
-        <>
-          {build.readme && <Readme text={build.readme} repo={build.repo} />}
-          {build.links.length > 0 && (
-            <ul className={styles.links}>
-              {build.links.map((link) => (
-                <li key={link.url}>
-                  <a href={link.url} target="_blank" rel="noreferrer">
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          )}
-          <div
-            className={
-              build.wide ? `${styles.shots} ${styles.wide}` : styles.shots
-            }
-          >
-            {build.shots.map((shot) => (
-              <a
-                key={shot.file}
-                href={shot.href ?? `/${slug}/${shot.file}`}
-                target="_blank"
-                rel="noreferrer"
-                style={{ "--ratio": shot.width / shot.height } as CSSProperties}
-              >
-                <Image
-                  src={`/${slug}/${shot.file}`}
-                  width={shot.width}
-                  height={shot.height}
-                  alt={shot.alt}
-                  sizes={
-                    build.shots.length === 1
-                      ? "100vw"
-                      : "(max-width: 640px) 100vw, 33vw"
-                  }
-                />
-              </a>
-            ))}
-          </div>
-          {build.embed && (
-            <iframe
-              className={styles.embed}
-              src={build.embed}
-              title={project.name}
-              loading="lazy"
-              allowFullScreen
-            />
-          )}
-        </>
+      <Link href="/" aria-label="back" className={styles.back}>
+        {"<"}
+      </Link>
+      {slides?.map((slide) => (
+        <Section key={slide.image.file} slug={slug} slide={slide} />
+      ))}
+      {photos && (
+        <section className={styles.slide}>
+          <Gallery slug={slug} photos={photos} />
+          <Foot name={project.name} />
+        </section>
       )}
-      {photos && <Gallery slug={slug} photos={photos} />}
     </main>
   );
 }
 
-function Readme({ text, repo }: { text: string; repo?: string }) {
+function Section({ slug, slide }: { slug: string; slide: Slide }) {
+  const { image } = slide;
+  const src = `/${slug}/${image.file}`;
   return (
-    <pre className={styles.readme}>
-      {text
-        .replace(/^# (.*)$/gm, "**$1**")
-        .split(/\n*((?:^\|.*\|$\n?)+)\n*/m)
-        .map((block, i) =>
-          i % 2 ? (
-            <Grid
-              key={i}
-              rows={block
-                .trim()
-                .split("\n")
-                .map((row) =>
-                  row
-                    .slice(1, -1)
-                    .split("|")
-                    .map((cell) => cell.trim().replaceAll("`", "")),
-                )}
-            />
-          ) : (
-            inline(block, repo)
-          ),
-        )}
-    </pre>
-  );
-}
-
-function Grid({ rows }: { rows: string[][] }) {
-  return (
-    <span className={styles.table} role="table">
-      {rows.map((row, r) => (
-        <span key={r} className={styles.row} role="row">
-          {row.map((cell, c) => (
-            <span
-              key={c}
-              className={styles.cell}
-              role={r === 0 ? "columnheader" : "cell"}
-            >
-              {cell}
-            </span>
-          ))}
-        </span>
-      ))}
-    </span>
-  );
-}
-
-const INLINE =
-  /(!!.+?!!|!\[[^\]]*\]\([^)]+\)|\*\*.+?\*\*|^## .*$|`[^`]+`|\[[^\]]+\]\([^)]+\)|\*[^*\n]+\*)/m;
-
-function inline(text: string, repo?: string): ReactNode[] {
-  return text.split(INLINE).map((part, i) => {
-    if (i % 2 === 0) return part;
-    if (part.startsWith("## "))
-      return (
-        <b key={i} className={styles.heading}>
-          {part.slice(3)}
-        </b>
-      );
-    if (part.startsWith("![")) {
-      const [, alt = "", src = ""] = /^!\[(.*)\]\((.+)\)$/.exec(part) ?? [];
-      return (
+    <section
+      className={slide.full ? `${styles.slide} ${styles.full}` : styles.slide}
+    >
+      <a
+        href={image.href ?? src}
+        target="_blank"
+        rel="noreferrer"
+        className={styles.image}
+      >
         <Image
-          key={i}
           src={src}
-          alt={alt}
-          width={0}
-          height={0}
-          sizes="(max-width: 640px) 100vw, 80ch"
-          className={styles.image}
+          width={image.width}
+          height={image.height}
+          alt={image.alt}
+          sizes={slide.full ? "100vw" : "(max-width: 640px) 100vw, 66vw"}
         />
-      );
-    }
-    if (part.startsWith("!!"))
-      return (
-        <b key={i} className={styles.accent}>
-          {inline(part.slice(2, -2), repo)}
-        </b>
-      );
-    if (part.startsWith("**"))
-      return <b key={i}>{inline(part.slice(2, -2), repo)}</b>;
-    if (part.startsWith("`"))
-      return (
-        <code key={i} className={styles.code}>
-          {part.slice(1, -1)}
-        </code>
-      );
-    if (part.startsWith("[")) {
-      const [, label = "", href = ""] = /^\[(.+)\]\((.+)\)$/.exec(part) ?? [];
-      return (
-        <a
-          key={i}
-          href={/^https?:/.test(href) ? href : `${repo ?? ""}${href}`}
-          target="_blank"
-          rel="noreferrer"
-          className={styles.link}
-        >
-          {inline(label, repo)}
+      </a>
+      {slide.text && <p className={styles.text}>{slide.text}</p>}
+      {slide.name && <Foot name={slide.name} links={slide.links} />}
+    </section>
+  );
+}
+
+function Foot({ name, links = [] }: { name: string; links?: Slide["links"] }) {
+  return (
+    <div className={styles.foot}>
+      <h1 className={styles.name}>{name}</h1>
+      {links.map((link) => (
+        <a key={link.url} href={link.url} target="_blank" rel="noreferrer">
+          {link.label}
         </a>
-      );
-    }
-    return <i key={i}>{inline(part.slice(1, -1), repo)}</i>;
-  });
+      ))}
+    </div>
+  );
 }
