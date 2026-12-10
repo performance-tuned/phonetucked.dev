@@ -1,7 +1,7 @@
 :root {
   --ac: #f96302;
-  --canvas: #000000;
-  --ink: #ffffff;
+  --canvas: #ffffff;
+  --ink: #8e8e8e;
 }
 
 *,
@@ -19,7 +19,7 @@ body {
   margin: 0;
   background: var(--canvas);
   color: var(--ink);
-  font-family: Arial, sans-serif;
+  font-family: Helvetica, Arial, sans-serif;
   font-weight: 400;
   font-size: 12px;
   line-height: 1.45;
