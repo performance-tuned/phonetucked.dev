@@ -31,14 +31,6 @@ client: @tigermaf1a`,
   ],
   "field-guide": [
     {
-      name: "from, 1/PT FIELD GUIDE",
-      full: true,
-      links: [
-        {
-          label: "deck",
-          url: "https://www.figma.com/deck/kT6jdBzOF3wQWnFXVmZts2",
-        },
-      ],
       image: {
         file: "collage.png",
         width: 5760,
