@@ -53,9 +53,19 @@ function Section({ slug, slide }: { slug: string; slide: Slide }) {
           sizes={slide.full ? "100vw" : "(max-width: 640px) 100vw, 66vw"}
         />
       </a>
-      {slide.text && <p className={styles.text}>{slide.text}</p>}
+      {slide.text && <Text text={slide.text} />}
       {slide.name && <Foot name={slide.name} links={slide.links} />}
     </section>
+  );
+}
+
+function Text({ text }: { text: string }) {
+  const [lead, ...rest] = text.split("\n\n");
+  return (
+    <p className={styles.text}>
+      <b>{lead}</b>
+      {rest.map((part) => `\n\n${part}`)}
+    </p>
   );
 }
 

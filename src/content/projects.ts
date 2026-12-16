@@ -51,11 +51,6 @@ export const projects: Project[] = [
     date: "2026-07-10",
   },
   {
-    slug: "protocol-accessories",
-    name: "protocol accessories",
-    date: "2026-06-19",
-  },
-  {
     slug: "sd-net-1-5",
     name: "sd - net 1.5",
     date: "2026-07-20",
