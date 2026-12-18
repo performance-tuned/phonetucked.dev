@@ -17,7 +17,7 @@ export const projects: Project[] = [
   },
   {
     slug: "field-guide",
-    name: "from, 1/PT FIELD GUIDE",
+    name: "from, 1 - PT FIELD GUIDE",
     date: "2026-11-24",
   },
   {
