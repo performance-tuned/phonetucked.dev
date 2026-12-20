@@ -11,13 +11,13 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "github",
-    name: "github",
+    name: "GitHub",
     date: "2026-11-20",
     external: { url: "https://github.com/performance-tuned", via: "github" },
   },
   {
     slug: "intro-photonics",
-    name: "intro to photonics",
+    name: "Intro to Photonics",
     date: "2026-12-19",
   },
   {
@@ -32,7 +32,7 @@ export const projects: Project[] = [
   },
   {
     slug: "plenty-missed-calls",
-    name: "plenty missed calls",
+    name: "Plenty Missed Calls",
     date: "2026-09-12",
     external: { url: "https://plentymissedcalls.vercel.app", via: "vercel" },
   },
@@ -43,7 +43,7 @@ export const projects: Project[] = [
   },
   {
     slug: "tigernetwork",
-    name: "tigernetwork",
+    name: "TigerNetwork",
     date: "2026-07-10",
   },
   {

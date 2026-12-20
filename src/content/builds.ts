@@ -12,10 +12,10 @@ export type Build = {
 
 export const builds: Record<string, Build> = {
   tigernetwork: {
-    text: `a shared map
+    text: `A shared map
 
-role: founding developer (march 2026 - october 2026)
-client: @tigermaf1a`,
+Role: Founding Developer (March 2026 - October 2026)
+Client: @tigermaf1a`,
     links: [{ label: "tigernetwork.info", url: "https://tigernetwork.info" }],
   },
   "field-guide": {
@@ -32,25 +32,25 @@ client: @tigermaf1a`,
       file: `${n}.png`,
       width: 1932,
       height: 1218,
-      alt: `intro to photonics, slide ${n} of 9`,
+      alt: `Intro to Photonics, slide ${n} of 9`,
     })),
   },
   ankle: {
-    text: `an intranet browser where every word is a World, with built-in creative and developer tools for users who want to build culture
+    text: `An intranet browser where every word is a World, with built-in creative and developer tools for users who want to build culture
 
-role: head of infrastructure & system integrity (november 2026 - present)
-client: @aleqth/ankle.website`,
+Role: Head of Infrastructure & System Integrity (November 2026 - Present)
+Client: @aleqth/ankle.website`,
     links: [{ label: "ankle.website", url: "https://ankle.website" }],
   },
   "sd-net-2-0": {
-    text: `presently: rev 2.5
+    text: `Presently: Rev 2.5
 
-full-size USB SD card reader > triangular, four layers > a single Genesys Logic GL823K with a USB-A plug soldered straight to the board > no cable
+Full-size USB SD card reader > Triangular, four layers > A single Genesys Logic GL823K with a USB-A plug soldered straight to the board > No cable
 
-rev 2.0 is certified open source hardware by the Open Source Hardware Association > UID US002843 > certified 2026 - 08 - 07. rev 2.5 to be certified upon fabrication`,
+Rev 2.0 is certified open source hardware by the Open Source Hardware Association > UID US002843 > Certified 2026 - 08 - 07. Rev 2.5 to be certified upon fabrication`,
     links: [
       {
-        label: "github",
+        label: "GitHub",
         url: "https://github.com/performance-tuned/sd-net-2.0",
       },
       {
@@ -58,7 +58,7 @@ rev 2.0 is certified open source hardware by the Open Source Hardware Associatio
         url: "https://certification.oshwa.org/us002843.html",
       },
       {
-        label: "interactive BOM",
+        label: "Interactive BOM",
         url: "https://htmlpreview.github.io/?https://github.com/performance-tuned/sd-net-2.0/blob/main/fab/v2.5-kicad/ibom.html",
       },
       { label: "PCBWay", url: "https://www.pcbway.com/" },
