@@ -1,7 +1,8 @@
 import Kinds from "./kinds";
 import styles from "./page.module.css";
 
-const about = `1 - PT is an engineer of open-source hardware and real-time software. the work ranges from circuit boards to web apps built for clients, and favors making each part from the ground up over taking it off the shelf. a parallel practice in business development keeps the other side in view: how technology reaches, and stays with, the people who use it.
+const about = `1 - PT = Lex - Dominique:
+open source hardware & software
 
 presently:
 - head of infrastructure & systems integrity, ANKLE
@@ -13,7 +14,10 @@ export default function Home() {
       <h1 className={styles.title}>index of builds by 1 - PT, engineer</h1>
       <div className={styles.about}>
         <p>{about}</p>
-        <a href="mailto:one@phonetucked.dev">one@phonetucked.dev</a>
+        <span className={styles.contact}>
+          solutions and services:{"\n"}
+          <a href="mailto:one@phonetucked.dev">one@phonetucked.dev</a>
+        </span>
       </div>
       <label htmlFor="info" className={styles.outside} aria-label="close" />
       <Kinds />
