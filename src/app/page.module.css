@@ -45,6 +45,8 @@
 }
 
 .about a {
+  position: relative;
+  z-index: 1;
   align-self: center;
   margin-top: 1lh;
   color: var(--ac);
@@ -53,6 +55,16 @@
 
 .page:has(.toggle:checked) .about {
   display: flex;
+}
+
+.outside {
+  display: none;
+  position: fixed;
+  inset: 0;
+}
+
+.page:has(.toggle:checked) .outside {
+  display: block;
 }
 
 .page:has(.toggle:checked) > ul {

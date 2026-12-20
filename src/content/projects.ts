@@ -16,6 +16,11 @@ export const projects: Project[] = [
     external: { url: "https://github.com/performance-tuned", via: "github" },
   },
   {
+    slug: "intro-photonics",
+    name: "intro to photonics",
+    date: "2026-12-19",
+  },
+  {
     slug: "field-guide",
     name: "from, 1 - PT FIELD GUIDE",
     date: "2026-11-24",
@@ -26,15 +31,6 @@ export const projects: Project[] = [
     date: "2026-11-23",
   },
   {
-    slug: "du-1",
-    name: "DU-1",
-    date: "2026-12-02",
-    external: {
-      url: "https://www.instagram.com/directedunit/",
-      via: "instagram",
-    },
-  },
-  {
     slug: "plenty-missed-calls",
     name: "plenty missed calls",
     date: "2026-09-12",
@@ -42,7 +38,7 @@ export const projects: Project[] = [
   },
   {
     slug: "sd-net-2-0",
-    name: "sd - net 2.0",
+    name: "sd - net 2.5",
     date: "2026-08-02",
   },
   {
