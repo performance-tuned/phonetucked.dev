@@ -1,5 +1,3 @@
-import { builds } from "@/content/builds";
-import { galleries } from "@/content/galleries";
 import Kinds from "./kinds";
 import styles from "./page.module.css";
 
@@ -17,14 +15,15 @@ export default function Home() {
         <p>{about}</p>
         <a href="mailto:one@phonetucked.dev">one@phonetucked.dev</a>
       </div>
-      <Kinds pages={[...Object.keys(builds), ...Object.keys(galleries)]} />
+      <label htmlFor="info" className={styles.outside} aria-label="close" />
+      <Kinds />
       <footer className={styles.footer}>
         <label className={styles.info}>
-          <input type="checkbox" className={styles.toggle} />
+          <input type="checkbox" id="info" className={styles.toggle} />
           info
         </label>
         <span className={styles.dates}>
-          <span>last updated 2026 - 12 - 18</span>
+          <span>last updated 2026 - 12 - 20</span>
         </span>
       </footer>
     </main>

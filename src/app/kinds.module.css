@@ -39,14 +39,116 @@
   text-decoration: none;
 }
 
-.list a:active {
+.list a:active,
+.list label:active {
   color: var(--ac);
 }
 
 @media (hover: hover) {
-  .list a:hover {
+  .list a:hover,
+  .list label:hover {
     color: var(--ac);
   }
+}
+
+.toggle {
+  display: none;
+}
+
+.list label {
+  cursor: pointer;
+}
+
+.outside {
+  display: none;
+  position: fixed;
+  inset: 0;
+}
+
+.outside:has(~ .list [data-node]:checked) {
+  display: block;
+}
+
+.list li:has(> .toggle:checked) {
+  z-index: 1;
+  align-items: flex-start;
+}
+
+.list li:has(> .toggle:checked) label {
+  color: var(--ac);
+  pointer-events: none;
+}
+
+.list li {
+  transition:
+    opacity 400ms ease-out,
+    visibility 0s;
+}
+
+.list:has([data-node]:checked) li:not(:has(> .toggle:checked)) {
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 300ms ease-in,
+    visibility 0s 300ms;
+}
+
+.list li:not(:has(> .toggle:checked)) .inside {
+  display: none;
+}
+
+.inside {
+  display: flex;
+  text-align: left;
+  flex-direction: column;
+  gap: 1lh;
+  width: min(720px, calc(100vw - 32px));
+  margin-top: 8px;
+  white-space: normal;
+  animation: show 400ms ease-out 200ms both;
+}
+
+@keyframes show {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .list li,
+  .list:has([data-node]:checked) li:not(:has(> .toggle:checked)) {
+    transition: none;
+  }
+
+  .inside {
+    animation: none;
+  }
+}
+
+.inside p {
+  margin: 0;
+  white-space: pre-line;
+}
+
+.inside b {
+  font-weight: 700;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+}
+
+.inside a {
+  color: var(--ink);
+  text-underline-offset: 3px;
+}
+
+.inside img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 @media (max-width: 640px) {

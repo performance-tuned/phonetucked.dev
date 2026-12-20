@@ -1,31 +1,100 @@
-import Link from "next/link";
+import Image from "next/image";
 import { connection } from "next/server";
 import type { CSSProperties } from "react";
+import { builds, type Build } from "@/content/builds";
 import { projects } from "@/content/projects";
 import styles from "./kinds.module.css";
 
-export default async function Kinds({ pages }: { pages: string[] }) {
+export default async function Kinds() {
   await connection();
 
   return (
-    <ul className={styles.list}>
-      {scatter(projects).map(({ item: project, x, y }) => (
-        <li
-          key={project.slug}
-          style={{ "--x": `${x}%`, "--y": y } as CSSProperties}
-        >
-          {project.external ? (
-            <a href={project.external.url} target="_blank" rel="noreferrer">
-              {project.name}
+    <>
+      <input
+        type="radio"
+        name="node"
+        id="node-none"
+        className={styles.toggle}
+      />
+      <label
+        htmlFor="node-none"
+        className={styles.outside}
+        aria-label="close"
+      />
+      <ul className={styles.list}>
+        {scatter(projects).map(({ item: project, x, y }) => {
+          const build = builds[project.slug];
+          return (
+            <li
+              key={project.slug}
+              style={{ "--x": `${x}%`, "--y": y } as CSSProperties}
+            >
+              {project.external ? (
+                <a href={project.external.url} target="_blank" rel="noreferrer">
+                  {project.name}
+                </a>
+              ) : build ? (
+                <>
+                  <input
+                    type="radio"
+                    name="node"
+                    id={`node-${project.slug}`}
+                    className={styles.toggle}
+                    data-node
+                  />
+                  <label htmlFor={`node-${project.slug}`}>{project.name}</label>
+                  <Inside slug={project.slug} build={build} />
+                </>
+              ) : (
+                project.name
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </>
+  );
+}
+
+function Inside({ slug, build }: { slug: string; build: Build }) {
+  const [lead, ...rest] = build.text?.split("\n\n") ?? [];
+  return (
+    <div className={styles.inside}>
+      {lead && (
+        <p>
+          <b>{lead}</b>
+          {rest.map((part) => `\n\n${part}`)}
+        </p>
+      )}
+      {build.links && (
+        <p className={styles.links}>
+          {build.links.map((link) => (
+            <a key={link.url} href={link.url} target="_blank" rel="noreferrer">
+              {link.label}
             </a>
-          ) : pages.includes(project.slug) ? (
-            <Link href={`/${project.slug}`}>{project.name}</Link>
-          ) : (
-            project.name
-          )}
-        </li>
-      ))}
-    </ul>
+          ))}
+        </p>
+      )}
+      {build.images?.map((image) => {
+        const src = `/${slug}/${image.file}`;
+        return (
+          <a
+            key={image.file}
+            href={image.href ?? src}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <Image
+              src={src}
+              width={image.width}
+              height={image.height}
+              alt={image.alt}
+              sizes="(max-width: 640px) 100vw, 720px"
+            />
+          </a>
+        );
+      })}
+    </div>
   );
 }
 
