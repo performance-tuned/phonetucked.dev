@@ -144,8 +144,9 @@
 }
 
 .inside a {
-  color: var(--ink);
-  text-underline-offset: 3px;
+  color: var(--ac);
+  font-weight: 700;
+  text-decoration: none;
 }
 
 .inside img {
