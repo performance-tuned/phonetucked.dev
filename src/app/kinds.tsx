@@ -5,6 +5,17 @@ import { builds, type Build } from "@/content/builds";
 import { projects } from "@/content/projects";
 import styles from "./kinds.module.css";
 
+// mostly steel (its six sampled steps) with two graphite, one per node
+const palette = [
+  "#d6dee6", "#aab6c2", "#8a8e93", "#818e9d",
+  "#5a6876", "#3a3e43", "#384350", "#18202a",
+];
+
+function colorOf(slug: string) {
+  const i = projects.findIndex((p) => p.slug === slug);
+  return palette[i % palette.length];
+}
+
 export default async function Kinds() {
   await connection();
 
@@ -27,7 +38,13 @@ export default async function Kinds() {
           return (
             <li
               key={project.slug}
-              style={{ "--x": `${x}%`, "--y": y } as CSSProperties}
+              style={
+                {
+                  "--x": `${x}%`,
+                  "--y": y,
+                  "--c": colorOf(project.slug),
+                } as CSSProperties
+              }
             >
               {project.external ? (
                 <a href={project.external.url} target="_blank" rel="noreferrer">

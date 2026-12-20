@@ -39,15 +39,20 @@
   text-decoration: none;
 }
 
-.list a:active,
-.list label:active {
-  color: var(--ac);
+.list li > a,
+.list li > label {
+  color: var(--c, inherit);
+}
+
+.list li > a:active,
+.list li > label:active {
+  opacity: 0.6;
 }
 
 @media (hover: hover) {
-  .list a:hover,
-  .list label:hover {
-    color: var(--ac);
+  .list li > a:hover,
+  .list li > label:hover {
+    opacity: 0.6;
   }
 }
 
@@ -75,7 +80,6 @@
 }
 
 .list li:has(> .toggle:checked) label {
-  color: var(--ac);
   font-weight: 700;
   pointer-events: none;
 }
