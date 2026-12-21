@@ -1,7 +1,7 @@
 import Kinds from "./kinds";
 import styles from "./page.module.css";
 
-const about = `1 - PT = Lex - Dominique:
+const about = `1 - PT = Lex - Dominique Joaquin:
 Open source hardware & software
 
 Presently:
@@ -27,7 +27,7 @@ export default function Home() {
           Info
         </label>
         <span className={styles.dates}>
-          <span>Last updated 2026 - 12 - 20</span>
+          <span>Last updated 2026 - 12 - 21</span>
         </span>
       </footer>
     </main>
